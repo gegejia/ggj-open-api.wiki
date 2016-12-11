@@ -17,7 +17,20 @@
 | timestamp   | String |   是 |时间戳，格式为yyyy-mm-dd HH:mm:ss，例如：2013-05-06 13:52:03。误差不超过10分钟。|
 | params      | String |   是 |具体业务参数（json格式的字符串），详情见个业务章节|
 ## 3.3. 签名
-签名值是32位大写md5，算法为：md5(key+系统参数+key).toUpperCase()
+签名值是32位大写md5，算法为：md5(key+系统参数+key).toUpperCase()，
+partner=GGJ_test,key=c5b03e3a2a62416badb37115dcba11c8，完整的系统参数：
+```json
+{
+    "partner":"GGJ_test",
+    "timestamp":"2016-12-10 18:30:00",
+    "params":{
+        "startTime":"2016-11-9 23:30:00",
+        "endTime":"2016-11-10 23:30:00",
+        "status":2
+    }
+}
+```
+最终生成的sign=E3DB839E9FFDAC1A6E4253E130ED4113
 ## 3.2. 调用URL
 调用入口即调用接口（API）的请求访问该地址。 
 ## 3.4. 签名Api使用说明
