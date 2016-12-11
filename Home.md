@@ -31,6 +31,47 @@ partner=GGJ_test,key=c5b03e3a2a62416badb37115dcba11c8，完整的系统参数：
 }
 ```
 最终生成的sign=E3DB839E9FFDAC1A6E4253E130ED4113
+java代码示例：
+```java
+package com.ggj.open.api;
+
+import com.alibaba.fastjson.JSONObject;
+import org.apache.commons.codec.digest.DigestUtils;
+import org.joda.time.DateTime;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * 
+ *
+ * @author ggj
+ * @create 2016-12-11 14:02
+ */
+public class SignDemo
+{
+    private static String partner = "GGJ_test";
+    private static String key = "c5b03e3a2a62416badb37115dcba11c8";
+
+    public static void main(String[] args){
+
+        Map<String, Object> params = new HashMap<>();
+        params.put("startTime","2016-11-9 23:30:00");
+        params.put("endTime","2016-11-10 23:30:00");
+        params.put("status",2);
+
+        Map<String, Object> reqData = new HashMap<>();
+        reqData.put("partner", partner);
+        reqData.put("timestamp", DateTime.now().toString("yyyy-MM-dd HH:mm:ss"));
+        reqData.put("params", params);
+
+        String sign = DigestUtils.md5Hex(key + JSONObject.toJSONString(reqData) + key).toUpperCase();
+        System.out.println(sign);
+
+    }
+
+}
+```
 ## 3.2. 调用URL
 调用入口即调用接口（API）的请求访问该地址。 
 ## 3.4. 签名Api使用说明
