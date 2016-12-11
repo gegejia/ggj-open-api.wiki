@@ -74,6 +74,7 @@ public class SignDemo
 ```
 ## 3.4. API调用
 调用入口即调用接口（API）的请求访问该地址。java代码示例：
+```java
 package com.ggj.open.api;
 
 import com.alibaba.fastjson.JSONObject;
@@ -140,5 +141,5 @@ public class RequestDemo {
         System.out.println(result);
     }
 }
-
+```
 # 4. 接口文档
