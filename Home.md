@@ -15,7 +15,7 @@
 | :----:  | :----:  | :----:  | :----:  |
 | partner     | String |   是 |商家身份标识，值详见邮件|
 | timestamp   | String |   是 |时间戳，格式为yyyy-mm-dd HH:mm:ss，例如：2013-05-06 13:52:03。误差不超过10分钟。|
-| params      | String |   是 |具体业务参数（json格式的字符串），详情见个业务章节|
+| params      | String |   是 |具体业务参数（json格式的字符串），详情见各个业务章节|
 ## 3.3. 签名
 签名值是32位大写md5，算法为：md5(key+系统参数+key).toUpperCase()，
 partner=GGJ_test,key=c5b03e3a2a62416badb37115dcba11c8，完整的系统参数：
@@ -30,7 +30,7 @@ partner=GGJ_test,key=c5b03e3a2a62416badb37115dcba11c8，完整的系统参数：
     }
 }
 ```
-最终生成的sign=E3DB839E9FFDAC1A6E4253E130ED4113
+最终生成的sign=E3DB839E9FFDAC1A6E4253E130ED4113。以下是
 java代码示例：
 ```java
 package com.ggj.open.api;
