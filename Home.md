@@ -72,7 +72,73 @@ public class SignDemo
 
 }
 ```
-## 3.2. 调用URL
-调用入口即调用接口（API）的请求访问该地址。 
-## 3.4. 签名Api使用说明
+## 3.4. API调用
+调用入口即调用接口（API）的请求访问该地址。java代码示例：
+package com.ggj.open.api;
+
+import com.alibaba.fastjson.JSONObject;
+import org.apache.commons.codec.digest.DigestUtils;
+import org.joda.time.DateTime;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.http.converter.StringHttpMessageConverter;
+import org.springframework.web.client.RestTemplate;
+
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * ${DESCRIPTION}
+ *
+ * @author xiongl
+ * @create 2016-12-11 14:30
+ */
+public class RequestDemo {
+
+    private static String partner = "GGJ_txxxest";
+    private static String key = "c5b03e3a2a62416badb37115dcba11c8";
+    private static String url = "http://xxx/order/findOrders";
+
+    public static void main(String[] args) throws Exception{
+
+        Map<String, Object> params = new HashMap<>();
+        params.put("startTime","2016-11-9 23:30:00");
+        params.put("endTime","2016-11-10 23:30:00");
+        params.put("status",2);
+
+        Map<String, Object> reqData = new HashMap<>();
+        reqData.put("partner", partner);
+        reqData.put("timestamp", DateTime.now().toString("yyyy-MM-dd HH:mm:ss"));
+        reqData.put("params", params);
+
+        String sign = DigestUtils.md5Hex(key + JSONObject.toJSONString(reqData) + key).toUpperCase();
+        System.out.println(sign);
+
+        List<Charset> charset = new ArrayList<>();
+        charset.add(Charset.forName("utf-8"));//设置字符集，utf-8
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);//设置返回类型,json格式
+        headers.setAcceptCharset(charset);
+        headers.add("sign", sign);
+
+        SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
+        requestFactory.setReadTimeout(10000);//设置超时时间
+        requestFactory.setConnectTimeout(10000);//设置链接超时时间
+
+        RestTemplate restTemplate = new RestTemplate();
+        restTemplate.setRequestFactory(requestFactory);
+        restTemplate.getMessageConverters().add(0, new StringHttpMessageConverter(Charset.forName("UTF-8")));
+
+        HttpEntity<String> entity = new HttpEntity<>(JSONObject.toJSONString(reqData), headers);
+        JSONObject result = restTemplate.postForObject(url, entity, JSONObject.class);
+        System.out.println(result);
+    }
+}
+
 # 4. 接口文档
