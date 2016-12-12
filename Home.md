@@ -6,7 +6,7 @@
 ## 3.1. 调用介绍
 ```
 调用之前，先向格格家申请接口地址、partner和key。申请时请注明是【测试环境】还是【正式环境】
-测试环境帐号申请发送邮件至：<chenwp@gegejia.com>
+测试环境帐号申请发送邮件至：[chenwp@gegejia.com]<chenwp@gegejia.com>
 正式环境帐号申请时，需要提交申请函，申请函发送至<chenwp@gegejia.com>，参考`1. 对接流程`
 ```
 调用时，签名sign放在`Http Header`中，参数存放在`Http Body`中
