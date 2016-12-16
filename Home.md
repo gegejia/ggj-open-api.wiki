@@ -94,9 +94,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * ${DESCRIPTION}
  *
- * @author xiongl
+ * @author ggj
  * @create 2016-12-11 14:30
  */
 public class RequestDemo {
@@ -141,6 +140,74 @@ public class RequestDemo {
         System.out.println(result);
     }
 }
+```
+
+PHP代码示例：
+```php
+<?php
+header("Content-Type:text/html;charset=UTF-8");
+//首先检测是否支持curl
+if (!extension_loaded("curl")) {
+	trigger_error("对不起，请开启curl功能模块！", E_USER_ERROR);
+}
+/**
+ * 格格家
+ * xxx的地方需要替换成相应的内容
+ * @author AI nau
+ *
+ */
+class GEGE
+{
+	private  $partner = "xxx";
+	private  $key = "xxx";
+	private $url = "xxx";
+	
+
+	public function http_post(){
+		
+		$endTime = date('Y-m-d H:i:s');
+		$stratTime = date("Y-m-d H:i:s", strtotime("-1 week"));
+		
+		
+		
+		$params = '"startTime": "'.$stratTime.'",
+   					"endTime": "'.$endTime.'"';
+		
+		$json = '{
+			"partner":"'.$this->partner.'",
+			"timestamp":"'.$endTime.'",
+			"params":{
+				'.$params.',
+		        "status":2
+		    }
+			}';
+		
+		
+		$md5key = md5($this->key.$json.$this->key);
+		$md5key = strtoupper($md5key);
+		$da =$json;
+	
+		return $this->http_post1($this->url, $da,$md5key);
+	 }
+	
+	 public function http_post1($url,$param,$sign){
+	        
+			
+	 	$ch = curl_init();
+	 	curl_setopt($ch, CURLOPT_URL, $url);
+	 	curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+	 	curl_setopt($ch, CURLOPT_HTTPHEADER, array("Content-Type: application/json","sign:".$sign));
+	 	curl_setopt($ch, CURLOPT_POST, 1);
+	 	curl_setopt($ch, CURLOPT_POSTFIELDS, $param);
+	 	$result = curl_exec($ch);
+	 	return $result;
+			
+	 }
+	
+}
+
+?>
+
 ```
 # 4. 接口文档
 * [获取快递公司](获取快递公司)
