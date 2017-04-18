@@ -153,7 +153,7 @@ if (!extension_loaded("curl")) {
 /**
  * 格格家
  * xxx的地方需要替换成相应的内容
- * @author AI nau
+ * @author ggj
  *
  */
 class GEGE
@@ -224,3 +224,9 @@ class GEGE
 | S05    | 非法的合作者信息|
 | S06    | 请求时间时效|
 | S07    | 服务器内部错误|
+
+# 6. Q&A
+1. errCode=B001003，errMsg="订单不属于合作者"，该如何解决？
+
+答：出现问题一般是因为：用A partner获取订单，然后用B partner发货，造成partner不对应。解决办法：获取订单和订单发货时，使用同一个partner
+2. 
