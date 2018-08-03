@@ -4,5 +4,5 @@
 * [订单发货V2](订单发货V2)
 * [查询商品可用库存](https://github.com/gegejia/ggj-open-api/wiki/%E6%9F%A5%E8%AF%A2%E5%95%86%E5%93%81%E5%8F%AF%E7%94%A8%E5%BA%93%E5%AD%98)
 * [修改商品可用库存](https://github.com/gegejia/ggj-open-api/wiki/%E4%BF%AE%E6%94%B9%E5%95%86%E5%93%81%E5%8F%AF%E7%94%A8%E5%BA%93%E5%AD%98)
-* [__分页查询商品信息__](https://github.com/gegejia/ggj-open-api/wiki/%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2%E5%95%86%E5%93%81%E5%8F%AF%E7%94%A8%E5%BA%93%E5%AD%98)
+* [分页查询商品信息](分页查询商品信息)
 * [Q&A](Q&A)
